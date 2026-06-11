@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title th:text="${title}"></title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+	<h1 th:text="${title}"></h1>
+	<p th:text="${msg}"></p>
+
+	<form th:action="@{/reservation}" method="post"
+		th:object="${formModel}">
+
+		<input type="hidden" th:field="*{id}">
+
+		<p>
+			予約者名：
+			<input type="text" th:field="*{customerName}">
+		</p>
+		<div class="error" th:errors="*{customerName}"></div>
+
+		<p>
+			電話番号：
+			<input type="tel" th:field="*{phoneNumber}">
+		</p>
+		<div class="error" th:errors="*{phoneNumber}"></div>
+
+		<p>
+			予約日：
+			<input type="date" th:field="*{reservationDate}">
+		</p>
+		<div class="error" th:errors="*{reservationDate}"></div>
+
+		<p>
+			予約時間：
+			<input type="time" th:field="*{reservationTime}">
+		</p>
+		<div class="error" th:errors="*{reservationTime}"></div>
+
+		<p>
+			利用時間：
+			<select th:field="*{reservationHours}">
+				<option value="">選択してください</option>
+				<option value="1">1時間</option>
+				<option value="2">2時間</option>
+				<option value="3">3時間</option>
+			</select>
+		</p>
+		<div class="error" th:errors="*{reservationHours}"></div>
+
+		<p>
+			人数：
+			<input type="number" th:field="*{numberOfPeople}">
+		</p>
+		<div class="error" th:errors="*{numberOfPeople}"></div>
+
+		<input type="submit" value="登録">
+
+	</form>
+
+	<hr>
+
+	<table border="1">
+		<tr>
+			<th>ID</th>
+			<th>予約者名</th>
+			<th>電話番号</th>
+			<th>予約日</th>
+			<th>予約時間帯</th>
+			<th>利用時間</th>
+			<th>人数</th>
+			<th>操作</th>
+		</tr>
+
+		<tr th:each="obj : ${data}">
+			<td th:text="${obj.id}"></td>
+			<td th:text="${obj.customerName}"></td>
+			<td th:text="${obj.phoneNumber}"></td>
+			<td th:text="${obj.reservationDate}"></td>
+			<td th:text="${obj.reservationTime + ' ～ ' + obj.endTime}"></td>
+			<td th:text="${obj.reservationHours} + '時間'"></td>
+			<td th:text="${obj.numberOfPeople}"></td>
+			<td>
+				<a th:href="@{/edit/{id}(id=${obj.id})}">編集</a>
+				<a th:href="@{/delete/{id}(id=${obj.id})}">削除</a>
+			</td>
+		</tr>
+	</table>
+
+</body>
+</html>

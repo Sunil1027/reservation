@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title th:text="${title}"></title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+	<h1 th:text="${title}"></h1>
+
+	<p th:text="${msg}"></p>
+
+	<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <td th:text="${formModel.id}"></td>
+    </tr>
+
+    <tr>
+        <th>予約者名</th>
+        <td th:text="${formModel.customerName}"></td>
+    </tr>
+
+    <tr>
+        <th>電話番号</th>
+        <td th:text="${formModel.phoneNumber}"></td>
+    </tr>
+
+    <tr>
+        <th>予約日</th>
+        <td th:text="${formModel.reservationDate}"></td>
+    </tr>
+
+    <tr>
+        <th>予約時間帯</th>
+        <td th:text="|${formModel.reservationTime} ～ ${formModel.endTime}|"></td>
+    </tr>
+
+    <tr>
+        <th>利用時間</th>
+        <td th:text="${formModel.reservationHours} + '時間'"></td>
+    </tr>
+
+    <tr>
+        <th>人数</th>
+        <td th:text="${formModel.numberOfPeople}"></td>
+    </tr>
+
+</table>
+
+<br>
+
+	<form method="post" action="/delete">
+
+		<input type="hidden" name="id" th:value="${formModel.id}"> <input
+			type="submit" value="削除する">
+
+	</form>
+
+	<hr>
+
+	<a href="/reservation">一覧へ戻る</a>
+
+</body>
+</html>

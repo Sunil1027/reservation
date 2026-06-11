@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>ログイン</title>
+</head>
+<body>
+
+<div class="login-box">
+    <h1>予約管理システム</h1>
+	
+    <form th:action="@{/login}" method="post">
+
+        <p>ID</p>
+        <input type="text" name=username required>
+
+        <p>パスワード</p>
+        <input type="password" name="password" required>
+
+        <div th:if="${param.error}" class="error">
+        ユーザー名またはパスワードが間違っています。
+        </div>
+
+        <input type="submit" value="ログイン">
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title th:text="${title}"></title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<body>
+
+<h1 th:text="${title}"></h1>
+
+<form method="post" action="/edit" th:object="${formModel}">
+
+    <input type="hidden" th:field="*{id}">
+
+    <p>
+        予約者名：
+        <input type="text" th:field="*{customerName}">
+    </p>
+
+    <p>
+        電話番号：
+        <input type="text" th:field="*{phoneNumber}">
+    </p>
+
+    <p>
+        予約日：
+        <input type="date" th:field="*{reservationDate}">
+    </p>
+
+    <p>
+        予約時間：
+        <input type="time" th:field="*{reservationTime}">
+    </p>
+
+    <p>
+        利用時間：
+        <select th:field="*{reservationHours}">
+            <option value="1">1時間</option>
+            <option value="2">2時間</option>
+            <option value="3">3時間</option>
+        </select>
+    </p>
+
+    <p>
+        人数：
+        <input type="number" th:field="*{numberOfPeople}">
+    </p>
+
+    <input type="submit" value="更新">
+
+</form>
+
+<hr>
+
+<a href="/reservation">一覧へ戻る</a>
+
+</body>
+</html>
+
